@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>File Metadata Microservice</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 720px; margin: 3rem auto; padding: 0 1rem; }
+    form { border: 1px solid #e5e5e5; padding: 1rem; border-radius: 8px; display: grid; gap: .75rem; }
+    code { background: #f6f6f6; padding: .1rem .3rem; border-radius: 4px; }
+    pre { background: #f6f6f6; padding: .75rem; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>File Metadata Microservice</h1>
+  <p>Upload a file and get back its <code>name</code>, <code>type</code>, and <code>size</code> (bytes).</p>
+
+  <!-- IMPORTANT: name="upfile", enctype="multipart/form-data", action="/api/fileanalyse" -->
+  <form id="form" enctype="multipart/form-data" method="post" action="/api/fileanalyse">
+    <input id="file" type="file" name="upfile" required />
+    <button type="submit">Upload</button>
+  </form>
+
+  <h3>Response</h3>
+  <pre id="out">{}</pre>
+
+  <script>
+    const form = document.getElementById('form');
+    const out = document.getElementById('out');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const res = await fetch(form.action, { method: 'POST', body: fd });
+      const json = await res.json();
+      out.textContent = JSON.stringify(json, null, 2);
+    });
+  </script>
+</body>
+</html>
